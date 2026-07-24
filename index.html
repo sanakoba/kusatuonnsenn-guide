@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="草津温泉の魅力を紹介する研修用観光ホームページです。">
+  <title>草津温泉観光ガイド</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- =========================
+       ヘッダー・メインビジュアル
+  ========================== -->
+  <header class="hero" id="top">
+    <div class="hero-overlay"></div>
+
+    <nav class="global-nav" aria-label="メインメニュー">
+      <a class="logo" href="#top">KUSATSU GUIDE</a>
+
+      <button class="menu-button" type="button" aria-label="メニューを開く" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-list">
+        <li><a href="#about">草津温泉とは</a></li>
+        <li><a href="#spots">おすすめスポット</a></li>
+        <li><a href="#food">食べ物</a></li>
+        <li><a href="#course">モデルコース</a></li>
+        <li><a href="#seasons">おすすめの季節</a></li>
+        <li><a href="#notes">注意事項</a></li>
+        <li><a href="#access">アクセス</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-content">
+      <p class="hero-subtitle">心ほどける、湯けむりの旅</p>
+      <h1>草津温泉へようこそ</h1>
+      <p class="hero-description">
+        湯畑を中心に広がる温泉街で、自然・グルメ・歴史を楽しもう。
+      </p>
+      <a class="primary-button" href="#about">草津温泉を知る</a>
+    </div>
+
+    <a class="scroll-guide" href="#about" aria-label="下へスクロール">
+      <span>SCROLL</span>
+      <span class="scroll-line"></span>
+    </a>
+  </header>
+
+  <main>
+    <!-- =========================
+         草津温泉とは
+    ========================== -->
+    <section class="section reveal" id="about">
+      <div class="section-heading">
+        <p class="section-label">ABOUT</p>
+        <h2>草津温泉とは</h2>
+        <p>日本を代表する名湯の魅力</p>
+      </div>
+
+      <div class="about-layout">
+        <figure class="image-frame">
+          <img src="images/yubatake.jpg" alt="湯けむりが立ち上る草津温泉の湯畑">
+          <figcaption>草津温泉のシンボル「湯畑」</figcaption>
+        </figure>
+
+        <div class="about-text">
+          <h3>自然湧出量が豊富な温泉地</h3>
+          <p>
+            草津温泉は群馬県吾妻郡草津町にある、日本有数の温泉地です。
+            温泉街の中心にある「湯畑」からは湯けむりが立ち上り、
+            草津らしい景色を楽しめます。
+          </p>
+          <p>
+            温泉だけでなく、食べ歩き、散策、湯もみ文化、四季折々の自然など、
+            一日を通して楽しめるのも魅力です。
+          </p>
+
+          <dl class="about-data">
+            <div>
+              <dt>所在地</dt>
+              <dd>群馬県吾妻郡草津町</dd>
+            </div>
+            <div>
+              <dt>主な魅力</dt>
+              <dd>温泉・自然・グルメ・歴史文化</dd>
+            </div>
+            <div>
+              <dt>おすすめ</dt>
+              <dd>日帰り旅行にも宿泊旅行にも最適</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         おすすめスポット
+    ========================== -->
+    <section class="section section-light reveal" id="spots">
+      <div class="section-heading">
+        <p class="section-label">SPOTS</p>
+        <h2>おすすめスポット</h2>
+        <p>草津で立ち寄りたい人気スポット</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="spot-card">
+          <div class="card-image">
+            <img src="images/yubatake.jpg" alt="草津温泉の湯畑">
+            <span class="card-number">01</span>
+          </div>
+          <div class="card-body">
+            <h3>湯畑</h3>
+            <p>
+              草津温泉の中心にある代表的な観光スポット。
+              昼は湯けむり、夜はライトアップされた幻想的な景色を楽しめます。
+            </p>
+          </div>
+        </article>
+
+        <article class="spot-card">
+          <div class="card-image">
+            <img src="images/sainokawara.jpg" alt="自然に囲まれた西の河原公園">
+            <span class="card-number">02</span>
+          </div>
+          <div class="card-body">
+            <h3>西の河原公園</h3>
+            <p>
+              温泉が流れる景色を見ながら散策できる自然豊かな公園。
+              草津らしい地形と開放感を味わえます。
+            </p>
+          </div>
+        </article>
+
+        <article class="spot-card">
+          <div class="card-image">
+            <img src="images/netsunoyu.jpg" alt="草津温泉の熱乃湯">
+            <span class="card-number">03</span>
+          </div>
+          <div class="card-body">
+            <h3>熱乃湯</h3>
+            <p>
+              草津名物の「湯もみ」を見学できる施設。
+              伝統的な歌と動きを通して、温泉文化を身近に感じられます。
+            </p>
+          </div>
+        </article>
+
+        <article class="spot-card">
+          <div class="card-image">
+            <img src="images/kosenji.jpg" alt="草津温泉の光泉寺">
+            <span class="card-number">04</span>
+          </div>
+          <div class="card-body">
+            <h3>光泉寺</h3>
+            <p>
+              湯畑を見下ろす高台にある寺院。
+              石段を上った先から温泉街を眺められます。
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================
+         食べ物
+    ========================== -->
+    <section class="section reveal" id="food">
+      <div class="section-heading">
+        <p class="section-label">GOURMET</p>
+        <h2>草津で食べたいもの</h2>
+        <p>温泉街の散策と一緒に楽しむグルメ</p>
+      </div>
+
+      <div class="food-grid">
+        <article class="food-card">
+          <img src="images/manju.jpg" alt="草津温泉の温泉まんじゅう">
+          <div>
+            <h3>温泉まんじゅう</h3>
+            <p>温泉街の定番。お土産にも食べ歩きにもおすすめです。</p>
+          </div>
+        </article>
+
+        <article class="food-card">
+          <img src="images/pudding.jpg" alt="草津のプリン">
+          <div>
+            <h3>湯畑プリン</h3>
+            <p>見た目もかわいらしく、写真映えする人気スイーツです。</p>
+          </div>
+        </article>
+
+        <article class="food-card">
+          <img src="images/joshu-beef.jpg" alt="上州牛料理">
+          <div>
+            <h3>上州牛</h3>
+            <p>群馬県を代表する食材。串焼きや丼などで楽しめます。</p>
+          </div>
+        </article>
+
+        <article class="food-card">
+          <img src="images/maitake-soba.jpg" alt="舞茸そば">
+          <div>
+            <h3>舞茸そば</h3>
+            <p>香り豊かな舞茸と温かいそばは、寒い季節にもぴったりです。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================
+         モデルコース
+    ========================== -->
+    <section class="section course-section reveal" id="course">
+      <div class="section-heading section-heading-light">
+        <p class="section-label">MODEL COURSE</p>
+        <h2>日帰りモデルコース</h2>
+        <p>草津の魅力を一日で楽しむプラン</p>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline-item">
+          <time datetime="10:00">10:00</time>
+          <div>
+            <h3>草津温泉バスターミナルに到着</h3>
+            <p>観光案内を確認して、温泉街へ出発します。</p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <time datetime="10:30">10:30</time>
+          <div>
+            <h3>湯畑を散策</h3>
+            <p>湯けむりを眺めながら写真撮影を楽しみます。</p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <time datetime="11:30">11:30</time>
+          <div>
+            <h3>温泉街で食べ歩き</h3>
+            <p>温泉まんじゅうやプリンなどを味わいます。</p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <time datetime="13:00">13:00</time>
+          <div>
+            <h3>西の河原公園を散策</h3>
+            <p>自然に囲まれた園内で草津らしい景色を楽しみます。</p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <time datetime="15:00">15:00</time>
+          <div>
+            <h3>熱乃湯で湯もみ見学</h3>
+            <p>草津の伝統文化にふれます。</p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <time datetime="16:30">16:30</time>
+          <div>
+            <h3>お土産を購入</h3>
+            <p>温泉街でお土産を選び、帰りの準備をします。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- =========================
+         おすすめの季節
+    ========================== -->
+    <section class="section reveal" id="seasons">
+      <div class="section-heading">
+        <p class="section-label">SEASONS</p>
+        <h2>おすすめの季節</h2>
+        <p>一年を通して楽しめる草津温泉</p>
+      </div>
+
+      <div class="season-grid">
+        <article class="season-card">
+          <img src="images/spring.jpg" alt="春の草津温泉">
+          <div class="season-overlay">
+            <span>SPRING</span>
+            <h3>春</h3>
+            <p>新緑の中で温泉街の散策を楽しめます。</p>
+          </div>
+        </article>
+
+        <article class="season-card">
+          <img src="images/summer.jpg" alt="夏の草津温泉">
+          <div class="season-overlay">
+            <span>SUMMER</span>
+            <h3>夏</h3>
+            <p>涼しい空気を感じながら避暑地として楽しめます。</p>
+          </div>
+        </article>
+
+        <article class="season-card">
+          <img src="images/autumn.jpg" alt="秋の草津温泉">
+          <div class="season-overlay">
+            <span>AUTUMN</span>
+            <h3>秋</h3>
+            <p>紅葉と湯けむりがつくる美しい景色が魅力です。</p>
+          </div>
+        </article>
+
+        <article class="season-card">
+          <img src="images/winter.jpg" alt="冬の草津温泉">
+          <div class="season-overlay">
+            <span>WINTER</span>
+            <h3>冬</h3>
+            <p>雪景色と温泉のあたたかさを満喫できます。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================
+         注意事項
+    ========================== -->
+    <section class="section section-light reveal" id="notes">
+      <div class="section-heading">
+        <p class="section-label">INFORMATION</p>
+        <h2>観光するときの注意事項</h2>
+        <p>安全に気持ちよく楽しむために</p>
+      </div>
+
+      <div class="notice-grid">
+        <article class="notice-card">
+          <span class="notice-icon" aria-hidden="true">♨</span>
+          <h3>長湯に注意</h3>
+          <p>体調に合わせて休憩や水分補給を行いましょう。</p>
+        </article>
+
+        <article class="notice-card">
+          <span class="notice-icon" aria-hidden="true">👟</span>
+          <h3>歩きやすい靴</h3>
+          <p>坂道や石畳があるため、履き慣れた靴がおすすめです。</p>
+        </article>
+
+        <article class="notice-card">
+          <span class="notice-icon" aria-hidden="true">❄</span>
+          <h3>冬の路面に注意</h3>
+          <p>積雪や凍結に備えて、滑りにくい靴を選びましょう。</p>
+        </article>
+
+        <article class="notice-card">
+          <span class="notice-icon" aria-hidden="true">♥</span>
+          <h3>観光マナー</h3>
+          <p>ごみの処理や写真撮影のルールを守りましょう。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================
+         アクセス
+    ========================== -->
+    <section class="section reveal" id="access">
+      <div class="section-heading">
+        <p class="section-label">ACCESS</p>
+        <h2>アクセス</h2>
+        <p>草津温泉までの主な行き方</p>
+      </div>
+
+      <div class="access-layout">
+        <div class="access-info">
+          <table>
+            <tbody>
+              <tr>
+                <th>所在地</th>
+                <td>群馬県吾妻郡草津町</td>
+              </tr>
+              <tr>
+                <th>電車・バス</th>
+                <td>長野原草津口駅から路線バスを利用</td>
+              </tr>
+              <tr>
+                <th>高速バス</th>
+                <td>東京方面から草津温泉行きの高速バスを利用</td>
+              </tr>
+              <tr>
+                <th>車</th>
+                <td>冬季は積雪や路面凍結に注意</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <a
+            class="map-button"
+            href="https://www.google.com/maps/search/?api=1&query=%E8%8D%89%E6%B4%A5%E6%B8%A9%E6%B3%89"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Googleマップで草津温泉を見る
+          </a>
+        </div>
+
+        <div class="map-placeholder" aria-label="草津温泉の地図イメージ">
+          <div>
+            <span>📍</span>
+            <strong>草津温泉</strong>
+            <p>Googleマップは左のボタンから開けます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       フッター
+  ========================== -->
+  <footer class="footer">
+    <div>
+      <p class="footer-logo">KUSATSU GUIDE</p>
+      <p>草津温泉の魅力を紹介する研修用ホームページ</p>
+    </div>
+    <p><small>&copy; 2026 Kusatsu Travel Guide</small></p>
+  </footer>
+
+  <button class="page-top" type="button" aria-label="ページ上部へ戻る">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

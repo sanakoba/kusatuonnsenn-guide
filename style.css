@@ -1,0 +1,793 @@
+/* =========================
+   基本設定
+========================== */
+:root {
+  --main: #1f5f6f;
+  --main-dark: #133f4a;
+  --accent: #d49a55;
+  --cream: #f6f0e6;
+  --light: #eef5f5;
+  --text: #2e383b;
+  --white: #ffffff;
+  --shadow: 0 14px 34px rgba(24, 54, 61, 0.14);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+  color: var(--text);
+  background: #ffffff;
+  line-height: 1.8;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+/* 画像がまだ入っていない場合も形が分かるようにする */
+img[src*="images/"] {
+  background:
+    linear-gradient(135deg, rgba(31, 95, 111, 0.75), rgba(212, 154, 85, 0.55)),
+    #dfe9e8;
+}
+
+/* =========================
+   ヘッダー
+========================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  color: var(--white);
+  background:
+    linear-gradient(rgba(15, 48, 57, 0.35), rgba(15, 48, 57, 0.62)),
+    url("images/hero.jpg") center / cover no-repeat,
+    var(--main);
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.18), transparent 30%),
+    linear-gradient(to top, rgba(14, 43, 50, 0.42), transparent 60%);
+}
+
+.global-nav {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  background: rgba(14, 54, 64, 0.87);
+  backdrop-filter: blur(10px);
+}
+
+.logo {
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  list-style: none;
+}
+
+.nav-list a {
+  position: relative;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.nav-list a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.25s;
+}
+
+.nav-list a:hover::after {
+  width: 100%;
+}
+
+.menu-button {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-button span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  margin: 6px auto;
+  background: var(--white);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 24px 90px;
+  text-align: center;
+}
+
+.hero-subtitle {
+  margin-bottom: 16px;
+  letter-spacing: 0.3em;
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin-bottom: 18px;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(3rem, 8vw, 6.6rem);
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.hero-description {
+  max-width: 680px;
+  margin-bottom: 34px;
+  font-size: 1.08rem;
+}
+
+.primary-button,
+.map-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 800;
+  transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.primary-button {
+  background: var(--accent);
+  color: #1f2c2f;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.primary-button:hover,
+.map-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(19, 63, 74, 0.24);
+}
+
+.scroll-guide {
+  position: absolute;
+  z-index: 2;
+  bottom: 20px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 46px;
+  background: var(--white);
+  animation: scrollLine 1.8s infinite;
+}
+
+@keyframes scrollLine {
+  0%, 100% { opacity: 0.35; transform: scaleY(0.55); transform-origin: top; }
+  50% { opacity: 1; transform: scaleY(1); transform-origin: top; }
+}
+
+/* =========================
+   共通セクション
+========================== */
+.section {
+  width: min(1120px, 90%);
+  margin: 0 auto;
+  padding: 110px 0;
+}
+
+.section-light {
+  width: 100%;
+  max-width: none;
+  padding-left: 5%;
+  padding-right: 5%;
+  background: var(--light);
+}
+
+.section-light > * {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-heading {
+  margin-bottom: 54px;
+  text-align: center;
+}
+
+.section-label {
+  margin-bottom: 6px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.28em;
+}
+
+.section-heading h2 {
+  margin-bottom: 10px;
+  color: var(--main-dark);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.section-heading-light h2,
+.section-heading-light p {
+  color: var(--white);
+}
+
+/* =========================
+   草津温泉とは
+========================== */
+.about-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 58px;
+  align-items: center;
+}
+
+.image-frame {
+  overflow: hidden;
+  border-radius: 4px 44px 4px 44px;
+  box-shadow: var(--shadow);
+}
+
+.image-frame img {
+  height: 440px;
+  object-fit: cover;
+}
+
+.image-frame figcaption {
+  padding: 12px 18px;
+  background: var(--main-dark);
+  color: var(--white);
+  font-size: 0.85rem;
+}
+
+.about-text h3 {
+  margin-bottom: 18px;
+  color: var(--main);
+  font-size: 1.75rem;
+}
+
+.about-text > p + p {
+  margin-top: 16px;
+}
+
+.about-data {
+  margin-top: 32px;
+  border-top: 1px solid #cbd8d8;
+}
+
+.about-data div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  padding: 14px 0;
+  border-bottom: 1px solid #cbd8d8;
+}
+
+.about-data dt {
+  color: var(--main);
+  font-weight: 800;
+}
+
+/* =========================
+   スポットカード
+========================== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.spot-card {
+  overflow: hidden;
+  background: var(--white);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.spot-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 42px rgba(24, 54, 61, 0.2);
+}
+
+.card-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-image img {
+  height: 270px;
+  object-fit: cover;
+  transition: transform 0.45s;
+}
+
+.spot-card:hover .card-image img {
+  transform: scale(1.06);
+}
+
+.card-number {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.45);
+}
+
+.card-body {
+  padding: 24px;
+}
+
+.card-body h3 {
+  margin-bottom: 10px;
+  color: var(--main-dark);
+  font-size: 1.5rem;
+}
+
+/* =========================
+   グルメ
+========================== */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+
+.food-card {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  overflow: hidden;
+  border: 1px solid #dce5e5;
+  border-radius: 18px;
+  background: var(--white);
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.food-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+
+.food-card img {
+  height: 100%;
+  min-height: 180px;
+  object-fit: cover;
+}
+
+.food-card div {
+  padding: 24px;
+}
+
+.food-card h3 {
+  margin-bottom: 8px;
+  color: var(--main);
+}
+
+/* =========================
+   モデルコース
+========================== */
+.course-section {
+  width: 100%;
+  max-width: none;
+  padding-left: 5%;
+  padding-right: 5%;
+  background:
+    linear-gradient(rgba(15, 57, 67, 0.9), rgba(15, 57, 67, 0.94)),
+    url("images/course-bg.jpg") center / cover no-repeat,
+    var(--main-dark);
+}
+
+.timeline {
+  position: relative;
+  width: min(860px, 100%);
+  margin: 0 auto;
+  list-style: none;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 92px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 44px;
+  padding: 0 0 38px;
+  color: var(--white);
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 84px;
+  width: 16px;
+  height: 16px;
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+  background: var(--main-dark);
+}
+
+.timeline-item time {
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.timeline-item h3 {
+  margin-bottom: 6px;
+  font-size: 1.3rem;
+}
+
+/* =========================
+   季節
+========================== */
+.season-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.season-card {
+  position: relative;
+  min-height: 390px;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.season-card img {
+  height: 100%;
+  min-height: 390px;
+  object-fit: cover;
+  transition: transform 0.45s;
+}
+
+.season-card:hover img {
+  transform: scale(1.07);
+}
+
+.season-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  background: linear-gradient(transparent 32%, rgba(12, 42, 49, 0.88));
+  color: var(--white);
+}
+
+.season-overlay span {
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+}
+
+.season-overlay h3 {
+  font-size: 2rem;
+}
+
+/* =========================
+   注意事項
+========================== */
+.notice-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.notice-card {
+  padding: 28px 22px;
+  background: var(--white);
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(24, 54, 61, 0.08);
+}
+
+.notice-icon {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--main);
+  font-size: 1.8rem;
+}
+
+.notice-card h3 {
+  margin-bottom: 8px;
+  color: var(--main-dark);
+}
+
+/* =========================
+   アクセス
+========================== */
+.access-layout {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  gap: 38px;
+  align-items: stretch;
+}
+
+.access-info table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 28px;
+}
+
+.access-info th,
+.access-info td {
+  padding: 17px 18px;
+  border-bottom: 1px solid #d5dfdf;
+  text-align: left;
+  vertical-align: top;
+}
+
+.access-info th {
+  width: 130px;
+  color: var(--main);
+}
+
+.map-button {
+  background: var(--main);
+  color: var(--white);
+}
+
+.map-placeholder {
+  display: grid;
+  min-height: 330px;
+  place-items: center;
+  padding: 30px;
+  border-radius: 24px;
+  background:
+    linear-gradient(135deg, rgba(31, 95, 111, 0.96), rgba(19, 63, 74, 0.92)),
+    repeating-linear-gradient(45deg, transparent 0 18px, rgba(255,255,255,.07) 18px 20px);
+  color: var(--white);
+  text-align: center;
+}
+
+.map-placeholder span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 3rem;
+}
+
+.map-placeholder strong {
+  display: block;
+  font-size: 1.8rem;
+}
+
+/* =========================
+   フッター・ページトップ
+========================== */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 42px 5%;
+  background: #0d3038;
+  color: var(--white);
+}
+
+.footer-logo {
+  font-weight: 900;
+  letter-spacing: 0.18em;
+}
+
+.page-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #1b292c;
+  font-size: 1.25rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: 0.25s;
+}
+
+.page-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* =========================
+   スクロール表示
+========================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   タブレット・スマートフォン
+========================== */
+@media (max-width: 980px) {
+  .menu-button {
+    display: block;
+  }
+
+  .nav-list {
+    position: fixed;
+    top: 72px;
+    right: -100%;
+    width: min(340px, 86%);
+    height: calc(100vh - 72px);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px;
+    background: rgba(13, 48, 56, 0.98);
+    transition: right 0.3s;
+  }
+
+  .nav-list.is-open {
+    right: 0;
+  }
+
+  .nav-list a {
+    font-size: 1rem;
+  }
+
+  .about-layout,
+  .access-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .card-grid,
+  .food-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .season-grid,
+  .notice-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .image-frame img {
+    height: 360px;
+  }
+}
+
+@media (max-width: 640px) {
+  .global-nav {
+    min-height: 64px;
+  }
+
+  .nav-list {
+    top: 64px;
+    height: calc(100vh - 64px);
+  }
+
+  .hero-content {
+    padding-top: 100px;
+  }
+
+  .section,
+  .section-light,
+  .course-section {
+    padding-top: 82px;
+    padding-bottom: 82px;
+  }
+
+  .food-card {
+    grid-template-columns: 1fr;
+  }
+
+  .food-card img {
+    height: 210px;
+  }
+
+  .season-grid,
+  .notice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline::before {
+    left: 72px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 56px 1fr;
+    gap: 34px;
+  }
+
+  .timeline-item::before {
+    left: 64px;
+  }
+
+  .about-data div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .footer {
+    flex-direction: column;
+  }
+}
